@@ -1,0 +1,130 @@
+:root {
+	--bg-color: #1d252c;
+	--text-color: #f0f4f8;
+}
+
+[data-theme='light'] {
+	--bg-color: #f0f4f8;
+	--text-color: #1d252c;
+}
+
+/* Custom Bootstrap 3 */
+
+.btn-primary {
+	background-color: #1971d4;
+	border-color: #124c8f;
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+	background-color: #124c8f;
+	border-color: #0b3769;
+}
+
+@font-face {
+	font-family: 'Helvetica Bold';
+	src: url('../fonts/Helvetica Neue LT W05 75 Bold.eot');
+	src: url('../fonts/Helvetica Neue LT W05 75 Bold.eot?#iefix')
+			format('embedded-opentype'),
+		url('../fonts/Helvetica Neue LT W05 75 Bold.woff') format('woff'),
+		url('../fonts/Helvetica Neue LT W05 75 Bold.woff2') format('woff2'),
+		url('../fonts/Helvetica Neue LT W05 75 Bold.ttf') format('truetype'),
+		url('../fonts/Helvetica Neue LT W05 75 Bold.svg#Helvetica Bold')
+			format('svg');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Helvetica Med';
+	src: url('../fonts/Helvetica Neue LT Pro 65 Medium.eot');
+	src: url('../fonts/Helvetica Neue LT Pro 65 Medium.eot?#iefix')
+			format('embedded-opentype'),
+		url('../fonts/Helvetica Neue LT Pro 65 Medium.woff') format('woff'),
+		url('../fonts/Helvetica Neue LT Pro 65 Medium.woff2') format('woff2'),
+		url('../fonts/Helvetica Neue LT Pro 65 Medium.ttf') format('truetype'),
+		url('../fonts/Helvetica Neue LT Pro 65 Medium.svg#Helvetica Med')
+			format('svg');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+body {
+	background-color: var(--bg-color);
+	color: var(--text-color);
+	font-family: 'Helvetica Med', Helvetica, sans-serif;
+	transition: background-color 0.3s, color 0.3s;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+	font-family: 'Helvetica Bold', Helvetica, sans-serif;
+	text-transform: uppercase;
+}
+
+a {
+	color: var(--link-color);
+}
+
+header.hero {
+	display: flex;
+	justify-content: start;
+	align-items: center;
+	text-align: center;
+	height: 100vh;
+	background: var(--bg-color);
+	background-image: url('/images/crosstrek1.jpg');
+	background-size: cover;
+}
+
+header.hero:before {
+	content: '';
+	position: absolute;
+	height: 100%;
+	width: 100%;
+	background: linear-gradient(
+		to right,
+		rgba(26, 61, 94, 0.65),
+		rgba(29, 37, 44, 0) 100%
+	);
+	mix-blend-mode: multiply;
+	pointer-events: none;
+}
+
+header .hero-cta {
+	color: white;
+	text-align: left;
+	z-index: 1;
+}
+
+.theme-switcher {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+}
+
+section {
+	padding: 60px 15px;
+}
+
+.section-title {
+	font-size: 2rem;
+	margin-bottom: 30px;
+	text-align: center;
+}
+
+.feature {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.feature-icon {
+	font-size: 3rem;
+	margin-bottom: 10px;
+	color: var(--link-color);
+}

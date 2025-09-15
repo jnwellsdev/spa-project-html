@@ -1,0 +1,55 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Bootstrap 3 Landing Page
+  link(rel='stylesheet' href='https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css')
+  link(rel='stylesheet' href='css/style.css')
+body(data-theme="dark")
+  // Theme Switcher
+  .theme-switcher
+    button#toggleTheme.btn.btn-default Switch to Light Mode
+  // Hero Section
+  header.hero
+    div
+      h1 Welcome to My Landing Page
+      p Bootstrap 3 template with dark mode and light mode toggle
+      a.btn.btn-primary.btn-lg(href='#') Get Started
+  // Lower Sections
+  main
+    section.bg-light
+      .container
+        h2.section-title Features
+        .row
+          .col-sm-4
+            .feature
+              .feature-icon &#x1F680;
+              h3 Fast
+              p Experience blazing fast performance with modern web technologies.
+          .col-sm-4
+            .feature
+              .feature-icon &#x1F4A1;
+              h3 Innovative
+              p Creative solutions to help you achieve your goals efficiently.
+          .col-sm-4
+            .feature
+              .feature-icon &#x1F512;
+              h3 Secure
+              p Your data is protected with the highest security standards.
+    section.bg-dark
+      .container
+        h2.section-title About Us
+        p.text-center
+          | We are a passionate team dedicated to building responsive, user-friendly, and engaging websites.
+    section.bg-light
+      .container
+        h2.section-title Contact Us
+        form.text-center
+          .form-group
+            input.form-control(type='text' placeholder='Your Name' required='')
+          .form-group
+            input.form-control(type='email' placeholder='Your Email' required='')
+          .form-group
+            textarea.form-control(rows='3' placeholder='Your Message' required='')
+          button.btn.btn-primary(type='submit') Send Message
+  script(src='js/script.js')
