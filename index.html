@@ -233,45 +233,4 @@
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/scripts.js"></script>
-	<script>
-		// Auto-scroll function that starts after 2 seconds
-		window.scrollTo(0, 0)
-		window.addEventListener('load', () => {
-			setTimeout(() => {
-				const startPosition = window.pageYOffset
-				const documentHeight = document.documentElement.scrollHeight
-				const windowHeight = window.innerHeight
-				const maxScroll = documentHeight - windowHeight
-
-				// Duration for the entire scroll (in milliseconds)
-				const duration = 17000 // 10 seconds - adjust as needed
-				const startTime = performance.now()
-
-				function smoothScroll() {
-					const currentTime = performance.now()
-					const elapsed = currentTime - startTime
-					const progress = Math.min(elapsed / duration, 1)
-
-					// Easing function for smooth animation (ease-in-out)
-					const easeInOut = (progress) => {
-						return progress < 0.5
-							? 2 * progress * progress
-							: 1 - Math.pow(-2 * progress + 2, 2) / 2
-					}
-
-					const easedProgress = easeInOut(progress)
-					const currentPosition =
-						startPosition + (maxScroll - startPosition) * easedProgress
-
-					window.scrollTo(0, currentPosition)
-
-					if (progress < 1) {
-						requestAnimationFrame(smoothScroll)
-					}
-				}
-
-				requestAnimationFrame(smoothScroll)
-			}, 5000) // Start after 2 seconds
-		})
-	</script>
 </body>
