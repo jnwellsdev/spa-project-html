@@ -4,10 +4,12 @@
 	<meta charset="utf-8" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 	<meta name="viewport" content="width=device-width, initial-scale=1" />
-	<title>2024 Subaru Crosstrek</title>
+	<title>Subaru Demo</title>
 	<link href="css/bootstrap.min.css" rel="stylesheet" />
 	<link href="css/bootstrap-icons.css" rel="stylesheet" />
 	<link href="css/styles.css" rel="stylesheet" />
+	<link rel="icon" type="image/x-icon" href="favicon.ico" />
+
 	<!--[if lt IE 9]>
 		<script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script>
 		<script src="https://cdn.jsdelivr.net/npm/respond.js@1.4.2/dest/respond.min.js"></script
@@ -231,4 +233,45 @@
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/scripts.js"></script>
+	<script>
+		// Auto-scroll function that starts after 2 seconds
+		window.scrollTo(0, 0)
+		window.addEventListener('load', () => {
+			setTimeout(() => {
+				const startPosition = window.pageYOffset
+				const documentHeight = document.documentElement.scrollHeight
+				const windowHeight = window.innerHeight
+				const maxScroll = documentHeight - windowHeight
+
+				// Duration for the entire scroll (in milliseconds)
+				const duration = 17000 // 10 seconds - adjust as needed
+				const startTime = performance.now()
+
+				function smoothScroll() {
+					const currentTime = performance.now()
+					const elapsed = currentTime - startTime
+					const progress = Math.min(elapsed / duration, 1)
+
+					// Easing function for smooth animation (ease-in-out)
+					const easeInOut = (progress) => {
+						return progress < 0.5
+							? 2 * progress * progress
+							: 1 - Math.pow(-2 * progress + 2, 2) / 2
+					}
+
+					const easedProgress = easeInOut(progress)
+					const currentPosition =
+						startPosition + (maxScroll - startPosition) * easedProgress
+
+					window.scrollTo(0, currentPosition)
+
+					if (progress < 1) {
+						requestAnimationFrame(smoothScroll)
+					}
+				}
+
+				requestAnimationFrame(smoothScroll)
+			}, 5000) // Start after 2 seconds
+		})
+	</script>
 </body>
